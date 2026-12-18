@@ -116,7 +116,7 @@ class GraphicFeature:
         None is returned.
         """
         s, e = window
-        if (s > self.end) or (e < self.start):
+        if (s >= self.end) or (e <= self.start):
             return None
         copy = deepcopy(self)
         if s > self.start:

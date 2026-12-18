@@ -160,6 +160,14 @@ def test_split_overflowing_features():
     ]
 
 
+def test_feature_crop_boundaries():
+    feature = GraphicFeature(start=10, end=20)
+    assert feature.crop((0, 10)) is None
+    assert feature.crop((20, 30)) is None
+    assert feature.crop((0, 11)).length == 1
+    assert feature.crop((19, 30)).length == 1
+
+
 def test_cropping():
     features = [
         GraphicFeature(
