@@ -106,7 +106,7 @@ class GraphicFeature:
         copy1 = deepcopy(self)
         copy2 = deepcopy(self)
         copy1.end = x_coord
-        copy2.start = x_coord + 1
+        copy2.start = x_coord
         return copy1, copy2
 
     def crop(self, window):
