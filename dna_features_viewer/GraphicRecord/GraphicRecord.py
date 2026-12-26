@@ -145,6 +145,8 @@ class GraphicRecord(MatplotlibPlottableMixin, BokehPlottableMixin):
 
     def crop(self, window):
         start, end = window
+        if end < start:
+            raise ValueError("Crop end must not precede start")
         first_index = self.first_index
         if (start < first_index) or (end > self.last_index):
             raise ValueError("out-of-bound cropping")
