@@ -126,7 +126,9 @@ class GraphicRecord(MatplotlibPlottableMixin, BokehPlottableMixin):
         """
         features = [
             SeqFeature(
-                FeatureLocation(f.start, f.end, f.strand),
+                FeatureLocation(
+                    f.start - self.first_index, f.end - self.first_index, f.strand
+                ),
                 type=f.feature_type,
                 qualifiers={"label": f.label},
             )
